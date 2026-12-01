@@ -11,6 +11,7 @@
 - `notebooks/07_clip_fit_search.ipynb` — ten CLIP ViT-B/16 variants (freezing, learning rate, dropout, drop path, strong augmentation, mixup/cutmix, stopping on validation loss, a combination) trained two at a time on Kaggle's two GPUs, to find curves with a small train–validation gap
 - `notebooks/08_final_model.ipynb` — **final model**: CLIP ViT-B/16 variant J (8 of 12 blocks frozen, dropout 0.2, drop path 0.2, strong augmentation, mixup/cutmix), with learning curves, test results, explainable AI (occlusion maps, attention rollout), predictions on the unlabeled photos and 5-fold cross-validation
 - `notebooks/09_convnext_fit_search.ipynb` — the same search for ConvNeXt-Tiny: twelve variants (freezing stages 1–4, learning rate, dropout, drop path, strong augmentation, mixup/cutmix, two combinations), chosen by the notebook 08 rule and compared with CLIP; saves validation and test predictions for the hybrid in notebook 10
+- `notebooks/10_hybrid_clip_convnext.ipynb` — **the hybrid (novelty)**: CLIP ViT-B/16 (J) and ConvNeXt-Tiny (L) combined two ways, late fusion (weighted average of their predictions, weight chosen on validation) and a two-branch network that joins both networks' 768-number summaries in a new fusion layer (fusion layer only, or with the top layers); agreement analysis, the notebook 08 selection rule, per-class comparison with CLIP J and occlusion maps
 
 ## Dataset
 [Human Action Recognition (HAR) Dataset on Kaggle](https://www.kaggle.com/datasets/meetnagadia/human-action-recognition-har-dataset) — 15 actions, ~12,600 labeled images.
